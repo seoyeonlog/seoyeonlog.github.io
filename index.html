@@ -2,6 +2,14 @@
 <html lang="ko" data-wide>
 <head>
 <meta charset="utf-8">
+<!-- Google tag (gtag.js) · GA4 무료 방문자·클릭 통계 (seoyeonlog.github.io · G-KTWFF0X3B5) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-KTWFF0X3B5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-KTWFF0X3B5');
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="데이트룩 &amp; 꾸안꾸 출근룩 🤍 예쁜 핏·데일리 코디 — 룩 컨셉별 지그재그 ZIP 10종과 59개 아이템을 모아둔 서연의 취향 기록 카탈로그">
 <meta property="og:type" content="website">
@@ -589,7 +597,7 @@
 
   <div class="wrap search-wrap">
     <div class="search-box">
-      <input id="q" class="search-input" type="search" placeholder="번호·룩·옷 이름 검색 (예: 206, L1, 겨울 출근룩)">
+      <input id="q" class="search-input" type="search" placeholder="번호·룩·옷 검색 (예: 206, L1, 겨울)">
       <button id="clearBtn" class="search-clear" type="button" aria-label="지우기">×</button>
     </div>
   </div>
@@ -1040,6 +1048,7 @@ clearBtn.addEventListener("click", () => {
     lbDesc.hidden = !dsText;
     const link = card.querySelector("a.zip-info[href]") || card.querySelector("a[href]");
     lbGo.href = (link && link.getAttribute("href")) || "#";
+    lbGo.dataset.look = card.dataset.look || ""; /* GA4 zip_click용 룩 번호 */
     lastFocus = document.activeElement;
     lb.hidden = false;
     document.body.classList.add("zip-lb-open");
@@ -1070,6 +1079,54 @@ clearBtn.addEventListener("click", () => {
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !lb.hidden) closeLb();
   });
+})();
+</script>
+<script>
+/* ── GA4 클릭 이벤트 (zip_click · item_click) ──
+   ZIP 보기 → 버튼(a.zip-go) · ZIP 카드 본문(a.zip-info) · 라이트박스 ZIP 링크(#zipLbGo) 클릭 → zip_click { look_id, zip_name }
+   개별 상품 카드(#grid a.card) 클릭 → item_click { item_id, item_name }
+   gtag가 없거나 오류가 나도 페이지 동작에는 영향 없음. */
+(function ga4ClickEvents() {
+  function send(name, params) {
+    try {
+      if (typeof gtag === "function") gtag("event", name, params);
+    } catch (err) { /* 분석 실패가 페이지 동작을 막지 않도록 무시 */ }
+  }
+  document.addEventListener("click", function (e) {
+    var t = e.target;
+    if (!t || typeof t.closest !== "function") return;
+    /* 1) ZIP 보기 → (a.zip-go) / ZIP 카드 본문(a.zip-info) */
+    var zipLink = t.closest("#zipList a.zip-go, #zipList a.zip-info");
+    if (zipLink) {
+      var zc = zipLink.closest(".zip-card");
+      var zipNameEl = zc ? zc.querySelector(".zip-name") : null;
+      send("zip_click", {
+        look_id: zc ? (zc.dataset.look || "") : "",
+        zip_name: zipNameEl ? zipNameEl.textContent.trim() : ""
+      });
+      return;
+    }
+    /* 2) 라이트박스 'ZIP에서 한 번에 보기 →' 링크 */
+    var lbGo = t.closest("#zipLbGo");
+    if (lbGo) {
+      var lbName = document.getElementById("zipLbName");
+      send("zip_click", {
+        look_id: lbGo.dataset.look || "",
+        zip_name: lbName ? lbName.textContent.trim() : ""
+      });
+      return;
+    }
+    /* 3) 개별 상품 카드 */
+    var card = t.closest("#grid a.card");
+    if (card) {
+      var numEl = card.querySelector(".badge-num");
+      var itemNameEl = card.querySelector(".name");
+      send("item_click", {
+        item_id: numEl ? numEl.textContent.replace(/[^0-9]/g, "") : "",
+        item_name: itemNameEl ? itemNameEl.textContent.trim() : ""
+      });
+    }
+  }, true);
 })();
 </script>
 </body>
