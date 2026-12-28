@@ -580,6 +580,61 @@
     color: #FFFFFF;
     box-shadow: 0 2px 5px rgba(232, 70, 122, 0.28);
   }
+  /* ── 에이블리 전상품 5% 할인 쿠폰 배너 ── */
+  .coupon-wrap {
+    max-width: 820px; margin: 10px auto 0; padding: 0 12px;
+    display: flex; flex-direction: column; align-items: center; gap: 5px;
+  }
+  .coupon-pill {
+    display: inline-flex; align-items: center; justify-content: center;
+    max-width: 100%;
+    min-height: 44px; padding: 9px 16px;
+    border-radius: 999px;
+    border: 1.5px solid #F7A8C4;
+    background: linear-gradient(180deg, #FFF0F6 0%, #FFD9E8 100%);
+    color: #A82C5E;
+    font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.35; text-align: center; text-decoration: none;
+    box-shadow: 0 4px 12px -3px rgba(232, 70, 122, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    word-break: keep-all; overflow-wrap: anywhere;
+  }
+  .coupon-pill:active { transform: scale(0.97); }
+  .coupon-note {
+    margin: 0; font-size: 10.5px; line-height: 1.4; color: #A08A93;
+    letter-spacing: -0.01em; text-align: center;
+  }
+
+  /* ── 목록 페이지 버튼 (ZIP 5개 · 전체 상품 10개씩) ── */
+  .pager {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+    gap: 6px; padding: 10px 12px 12px;
+  }
+  .pager[hidden] { display: none; }
+  .pager-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 38px; height: 38px; padding: 0 11px;
+    border-radius: 999px;
+    border: 1.5px solid #F3BFD3;
+    background: linear-gradient(180deg, #FFFFFF 0%, #FFF1F6 100%);
+    color: #A82C5E;
+    font-size: 13px; font-weight: 800; font-family: inherit; letter-spacing: -0.01em;
+    line-height: 1; cursor: pointer;
+    box-shadow: 0 2px 6px rgba(232, 70, 122, 0.10);
+    transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+  }
+  .pager-btn:active:not(:disabled) { transform: scale(0.94); }
+  .pager-btn.active {
+    background: linear-gradient(180deg, #FF9DBE 0%, #F26B97 100%);
+    color: #FFFFFF; border-color: transparent;
+    box-shadow: 0 4px 10px -2px rgba(232, 70, 122, 0.42);
+  }
+  .pager-btn:disabled { opacity: 0.36; cursor: default; box-shadow: none; }
+  .pager-gap {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 20px; height: 38px; color: #C0849C; font-size: 13px; font-weight: 800;
+    user-select: none;
+  }
 </style>
 </head>
 <body>
@@ -594,6 +649,11 @@
       <span class="bio">데이트룩 &amp; 꾸안꾸 출근룩 🤍 · 예쁜 핏·데일리 코디</span>
     </div>
   </header>
+
+  <div class="coupon-wrap">
+    <a class="coupon-pill" href="https://applink.a-bly.com/21jnvo9" target="_blank" rel="noopener noreferrer">🎀 에이블리 전상품 5% 할인 쿠폰 받기 (코드: seoyeonlog)</a>
+    <p class="coupon-note">쿠폰 링크 구매 시 수익 일부가 작성자에게 분배됩니다</p>
+  </div>
 
   <div class="wrap search-wrap">
     <div class="search-box">
@@ -676,6 +736,7 @@
       </div>
       <p class="zip-empty" id="zipEmpty" role="status">해당 룩 번호가 없어요. L1~L11 중에서 검색해 주세요.</p>
     </div>
+    <nav class="pager" id="zipPager" aria-label="ZIP 목록 페이지 이동" hidden></nav>
     <div class="zip-home-row">
       <a class="zip-home" href="https://zigzag.kr/influencer/zip/%EC%84%9C%EC%97%B0_%EC%B7%A8%ED%96%A5%EA%B8%B0%EB%A1%9D" target="_blank" rel="noopener">지그재그 ZIP 전체 홈</a>
     </div>
@@ -765,6 +826,7 @@
 <a class="card" data-cat="point" data-season="winter" href="https://s.zigzag.kr/abr/16NiSvEzl9" target="_blank" rel="noopener"><img class="thumb" src="img/144.jpg" alt="사뿐 카멜리 베이직 스틸레토힐, 블랙 7/9cm"><div class="info"><div class="badges"><span class="badge badge-num">165번</span><span class="badge badge-cat">포인트</span></div><p class="name">사뿐 카멜리 베이직 스틸레토힐, 블랙 7/9cm</p><p class="review">7cm·9cm 얇은 스틸레토굽, 다리 라인이 길어 보여요</p><div class="price-row"><span class="disc">28%</span><span class="price">43,120원</span></div></div><span class="go-btn">지그재그</span></a>
 </div>
     <div class="empty" id="empty">검색된 상품이 없어요.</div>
+    <nav class="pager" id="allPager" aria-label="전체 상품 페이지 이동" hidden></nav>
     <footer class="footer">
       가격과 할인율은 등록 시점 기준이며 지그재그에서 실시간으로 달라질 수 있어요.<br>
       이 페이지는 지그재그 공유 리워드 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
@@ -807,6 +869,59 @@ const zipEmptyEl = document.getElementById("zipEmpty");
 const ZIP_EMPTY_DEFAULT = zipEmptyEl ? zipEmptyEl.textContent : "";
 const ZIP_EMPTY_SEASON = "이 계절 룩은 아직 준비 중이에요.";
 
+/* ── 목록 페이지 나누기 공통 도우미 (ZIP 5개 · 전체 상품 10개씩) ── */
+const ALL_PER_PAGE = 10;
+let productPage = 1;
+let productMatched = [];
+const allPagerEl = document.getElementById("allPager");
+
+/* 페이지 번호 배열: 5페이지 이하는 전부, 그 이상은 1 2 3 … N / 1 … N-2 N-1 N / 1 … 현재-1 현재 현재+1 … N */
+function pagerNumbers(cur, total) {
+  if (total <= 5) return Array.from({ length: total }, (_, i) => i + 1);
+  if (cur <= 3) return [1, 2, 3, "gap", total];
+  if (cur >= total - 2) return [1, "gap", total - 2, total - 1, total];
+  return [1, "gap", cur - 1, cur, cur + 1, "gap", total];
+}
+
+/* 아기자기한 파스텔 페이지 버튼 렌더링: ‹ 1 2 3 … N › */
+function renderPager(el, cur, total, onGo) {
+  if (!el) return;
+  if (total <= 1) {
+    el.hidden = true;
+    el.innerHTML = "";
+    return;
+  }
+  el.hidden = false;
+  el.innerHTML = "";
+  function mkBtn(text, opts) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "pager-btn";
+    b.textContent = text;
+    if (opts.page != null) b.dataset.page = String(opts.page);
+    if (opts.ariaLabel) b.setAttribute("aria-label", opts.ariaLabel);
+    if (opts.active) { b.classList.add("active"); b.setAttribute("aria-current", "page"); }
+    if (opts.disabled) b.disabled = true;
+    if (opts.page != null && !opts.disabled && !opts.active) {
+      b.addEventListener("click", () => onGo(opts.page));
+    }
+    return b;
+  }
+  el.appendChild(mkBtn("‹", { page: cur - 1, ariaLabel: "이전 페이지", disabled: cur <= 1 }));
+  pagerNumbers(cur, total).forEach(n => {
+    if (n === "gap") {
+      const s = document.createElement("span");
+      s.className = "pager-gap";
+      s.textContent = "…";
+      s.setAttribute("aria-hidden", "true");
+      el.appendChild(s);
+    } else {
+      el.appendChild(mkBtn(String(n), { page: n, ariaLabel: `${n}페이지`, active: n === cur }));
+    }
+  });
+  el.appendChild(mkBtn("›", { page: cur + 1, ariaLabel: "다음 페이지", disabled: cur >= total }));
+}
+
 function setSeason(id) {
   activeSeason = id || "all";
   document.querySelectorAll(".season-tab").forEach(b => {
@@ -814,11 +929,31 @@ function setSeason(id) {
     b.classList.toggle("active", on);
     b.setAttribute("aria-selected", on ? "true" : "false");
   });
-  filterCards();
-  if (window.ZipFilter) window.ZipFilter.refresh();
+  filterCards(true);
+  if (window.ZipFilter) window.ZipFilter.refresh(true);
 }
 
-function filterCards() {
+/* 전체 상품 목록을 현재 페이지(productPage)만큼 10개씩 잘라서 보여 줌 */
+function renderProductList() {
+  const totalPages = Math.max(1, Math.ceil(productMatched.length / ALL_PER_PAGE));
+  if (productPage > totalPages) productPage = totalPages;
+  if (productPage < 1) productPage = 1;
+  const start = (productPage - 1) * ALL_PER_PAGE;
+  const pageSet = new Set(productMatched.slice(start, start + ALL_PER_PAGE));
+  cards.forEach(c => c.classList.toggle("hidden", !pageSet.has(c)));
+  const visible = productMatched.length;
+  countEl.textContent = `총 ${visible}개 상품`;
+  emptyEl.style.display = visible ? "none" : "block";
+  renderPager(allPagerEl, productPage, totalPages, goProductPage);
+}
+
+function goProductPage(p) {
+  productPage = p;
+  renderProductList();
+  if (allSectionEl) allSectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function filterCards(resetPage = true) {
   const kw = qEl.value.trim().toLowerCase();
   clearBtn.style.display = kw ? "block" : "none";
   /* 룩 번호 검색(L1~L11, 대소문자 무시): ZIP 섹션은 그대로 두고 해당 룩 카드 1장만 노출, 개별 상품 섹션은 접음 */
@@ -832,6 +967,9 @@ function filterCards() {
       zipEmptyEl.textContent = `${look} 룩이 없어요. L1~L11 중에서 검색해 주세요.`;
       zipEmptyEl.classList.toggle("show", !found);
     }
+    productMatched = [];
+    productPage = 1;
+    renderPager(allPagerEl, 1, 1, goProductPage);
     return;
   }
   if (zipSectionEl) zipSectionEl.style.display = kw ? "none" : "";
@@ -844,7 +982,7 @@ function filterCards() {
   const seasonOn = SEASON_TABS.length > 0 && activeSeason !== "all";
   /* 검색어를 공백으로 나눈 토큰이 모두 맞아야 하는 AND 검색 (예: "겨울 출근룩" → 겨울 + 출근룩) */
   const tokens = kw ? kw.split(/\s+/).filter(Boolean) : [];
-  let visible = 0;
+  const matched = [];
   cards.forEach((c, i) => {
     const okCat = activeCat === "all" || c.dataset.cat === activeCat;
     const okSeason = !seasonOn || c.dataset.season === activeSeason;
@@ -859,15 +997,11 @@ function filterCards() {
       }
       if (!okKw) break;
     }
-    if (okCat && okSeason && okKw) {
-      c.classList.remove("hidden");
-      visible++;
-    } else {
-      c.classList.add("hidden");
-    }
+    if (okCat && okSeason && okKw) matched.push(c);
   });
-  countEl.textContent = `총 ${visible}개 상품`;
-  emptyEl.style.display = visible ? "none" : "block";
+  productMatched = matched;
+  if (resetPage) productPage = 1;
+  renderProductList();
 }
 
 document.getElementById("tabs").addEventListener("click", e => {
@@ -876,7 +1010,7 @@ document.getElementById("tabs").addEventListener("click", e => {
   document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
   btn.classList.add("active");
   activeCat = btn.dataset.cat;
-  filterCards();
+  filterCards(true);
 });
 
 /* 계절 탭 (SEASON_TABS에 항목이 생길 때만 나타남 · 지금은 hidden 상태 그대로) */
@@ -901,11 +1035,11 @@ document.getElementById("tabs").addEventListener("click", e => {
   });
 })();
 
-qEl.addEventListener("input", filterCards);
-filterCards();
+qEl.addEventListener("input", () => filterCards(true));
+filterCards(true);
 clearBtn.addEventListener("click", () => {
   qEl.value = "";
-  filterCards();
+  filterCards(true);
   qEl.focus();
 });
 </script>
@@ -932,6 +1066,9 @@ clearBtn.addEventListener("click", () => {
   labels.forEach((label, id) => { if (CAT_ORDER.indexOf(id) === -1) cats.push({ id: id, label: label }); });
   let active = "all";
   let look = "";   /* 룩 번호 검색 중이면 "L2" 같은 값, 아니면 빈 문자열 */
+  const ZIP_PER_PAGE = 5;   /* ZIP 목록 한 페이지에 최대 5개 */
+  let zipPage = 1;
+  const pagerEl = document.getElementById("zipPager");
 
   cats.forEach(c => {
     const b = document.createElement("button");
@@ -967,24 +1104,23 @@ clearBtn.addEventListener("click", () => {
     }
   }
 
-  function paintZip() {
+  function goZipPage(p) {
+    zipPage = p;
+    paintZip(false);
+    if (zipSectionEl) zipSectionEl.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function paintZip(resetPage) {
     let lookCat = "", found = 0;
     const seasonOn = SEASON_TABS.length > 0 && activeSeason !== "all";
+    let matched;
     if (look) {
-      cards.forEach(c => {
-        const on = (c.dataset.look || "").toUpperCase() === look;
-        c.classList.toggle("hidden", !on);
-        if (on) { found++; lookCat = c.dataset.zipcat || ""; }
-      });
+      matched = cards.filter(c => (c.dataset.look || "").toUpperCase() === look);
+      found = matched.length;
+      lookCat = found ? (matched[0].dataset.zipcat || "") : "";
     } else {
-      let shown = 0;
-      cards.forEach(c => {
-        const okCat = active === "all" || c.dataset.zipcat === active;
-        const okSeason = !seasonOn || c.dataset.season === activeSeason;
-        const on = okCat && okSeason;
-        c.classList.toggle("hidden", !on);
-        if (on) shown++;
-      });
+      matched = cards.filter(c => (active === "all" || c.dataset.zipcat === active) && (!seasonOn || c.dataset.season === activeSeason));
+      const shown = matched.length;
       if (zipEmptyEl) {
         if (seasonOn && shown === 0) {
           zipEmptyEl.textContent = ZIP_EMPTY_SEASON;
@@ -995,6 +1131,15 @@ clearBtn.addEventListener("click", () => {
         }
       }
     }
+    /* ZIP 목록은 한 페이지에 최대 5개씩 페이지 나누기 */
+    if (resetPage) zipPage = 1;
+    const totalPages = Math.max(1, Math.ceil(matched.length / ZIP_PER_PAGE));
+    if (zipPage > totalPages) zipPage = totalPages;
+    if (zipPage < 1) zipPage = 1;
+    const pageStart = (zipPage - 1) * ZIP_PER_PAGE;
+    const pageSet = new Set(matched.slice(pageStart, pageStart + ZIP_PER_PAGE));
+    cards.forEach(c => c.classList.toggle("hidden", !pageSet.has(c)));
+    renderPager(pagerEl, look ? 1 : zipPage, look ? 1 : totalPages, goZipPage);
     const activeTab = look ? (found ? lookCat : "all") : active;
     tabsEl.querySelectorAll(".zip-tab").forEach(b => {
       const on = b.dataset.zipcat === activeTab;
@@ -1011,18 +1156,23 @@ clearBtn.addEventListener("click", () => {
     if (look) {   /* 룩 번호 검색 중에 탭을 누르면 검색어를 비우고 일반 탭 필터로 복귀 */
       look = "";
       qEl.value = "";
-      filterCards();
+      filterCards(true);
       return;
     }
-    paintZip();
+    paintZip(true);
   });
 
   window.ZipFilter = {
-    setLook(v) { look = (v || "").toUpperCase(); return paintZip(); },
-    refresh() { return paintZip(); }
+    setLook(v) {
+      const next = (v || "").toUpperCase();
+      const changed = next !== look;
+      look = next;
+      return paintZip(changed);   /* 룩 검색이 새로 걸리거나 풀릴 때만 1페이지로 리셋 */
+    },
+    refresh(reset) { return paintZip(!!reset); }
   };
 
-  paintZip();
+  paintZip(true);
 })();
 </script>
 <script>
