@@ -640,6 +640,158 @@
     min-width: 20px; height: 38px; color: #C0849C; font-size: 13px; font-weight: 800;
     user-select: none;
   }
+
+  /* ── 에이블리 ZIP 룩 상세 팝업 (라이트 모드 · 카드 클릭/#zip-L34 해시 딥링크) ── */
+  .look-modal {
+    position: fixed; inset: 0; z-index: 1100;
+    display: flex; align-items: flex-end; justify-content: center;
+    background: rgba(28, 20, 24, 0.56);
+    -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px);
+    overscroll-behavior: contain;
+  }
+  .look-modal[hidden] { display: none; }
+  .look-sheet {
+    position: relative;
+    width: 100%; max-width: 560px;
+    max-height: calc(100dvh - 18px - env(safe-area-inset-top));
+    overflow-y: auto; -webkit-overflow-scrolling: touch;
+    background: #FFFDFB;
+    border-radius: 24px 24px 0 0;
+    box-shadow: 0 -12px 40px rgba(30, 20, 26, 0.28);
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
+    animation: lookSheetUp 0.22s ease-out;
+  }
+  @media (min-width: 600px) {
+    .look-modal { align-items: center; padding: 20px; }
+    .look-sheet { border-radius: 24px; max-height: calc(100dvh - 40px); }
+  }
+  @keyframes lookSheetUp { from { transform: translateY(22px); opacity: 0.5; } to { transform: translateY(0); opacity: 1; } }
+  .look-top { display: flex; align-items: center; gap: 6px; padding: 12px 12px 0 16px; }
+  .look-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 14px; line-height: 1.2; color: #FFFFFF;
+    background: linear-gradient(180deg, #C93A70 0%, #A82C5E 100%);
+    padding: 3px 10px; border-radius: 999px; letter-spacing: 0.01em;
+    box-shadow: 0 2px 6px rgba(90, 30, 50, 0.25);
+  }
+  .look-tag {
+    display: inline-flex; align-items: center;
+    font-size: 10.5px; font-weight: 700; line-height: 1.2;
+    color: #A82C5E; background: var(--pink-soft, #FFE9F0);
+    padding: 2px 7px; border-radius: 999px;
+  }
+  .look-tag[hidden] { display: none; }
+  .look-close {
+    margin-left: auto; flex: 0 0 auto;
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--line, #EAE1D7); background: #FFFFFF;
+    color: #4A3E38; font-size: 14px; font-weight: 800; line-height: 1;
+    display: grid; place-items: center; cursor: pointer;
+    box-shadow: 0 2px 8px rgba(92, 78, 67, 0.14);
+    -webkit-appearance: none; appearance: none;
+  }
+  .look-close:active { transform: scale(0.94); }
+  .look-hero { display: flex; align-items: center; gap: 13px; padding: 12px 16px 0; }
+  .look-photo {
+    flex: 0 0 112px; width: 112px; height: 140px;
+    border-radius: 16px; object-fit: cover;
+    background: var(--surface-soft, #F5EFE8);
+    border: 1px solid #F8E1E8;
+    box-shadow: 0 6px 18px rgba(92, 78, 67, 0.14);
+  }
+  .look-head { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
+  .look-title {
+    margin: 0;
+    font-family: Jua, Pretendard, sans-serif;
+    font-size: 18px; font-weight: 400; line-height: 1.3; letter-spacing: -0.01em;
+    color: var(--text-strong, #1E1A18);
+    word-break: keep-all;
+  }
+  .look-review {
+    margin: 0;
+    padding: 6px 11px;
+    background: #FAF3EB; border-radius: 10px;
+    color: #6B5748; font-weight: 500; letter-spacing: -0.01em;
+    font-size: 11.5px; line-height: 1.4;
+    word-break: keep-all;
+  }
+  .look-review[hidden] { display: none; }
+  .look-items-head {
+    margin: 14px 16px 7px;
+    font-size: 11.5px; font-weight: 800; color: #8A6A76; letter-spacing: -0.01em;
+  }
+  .look-items-head b { color: #C23668; }
+  .look-items { display: flex; flex-direction: column; gap: 8px; padding: 0 14px; }
+  .look-item {
+    display: flex; align-items: center; gap: 10px;
+    padding: 9px 10px;
+    background: #FFFFFF;
+    border: 1px solid var(--line, #EAE1D7);
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(92, 78, 67, 0.06);
+    color: inherit; text-decoration: none;
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .look-item:active { transform: scale(0.985); }
+  @media (hover: hover) {
+    .look-item:hover { border-color: #F7A8C4; box-shadow: 0 6px 16px rgba(92, 78, 67, 0.12); }
+  }
+  .look-item-thumb {
+    flex: 0 0 62px; width: 62px; height: 62px;
+    border-radius: 12px; object-fit: cover;
+    background: var(--surface-soft, #F5EFE8);
+    border: 1px solid #FCEEDF;
+  }
+  .look-item-info { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 2px; }
+  .look-item-num {
+    display: inline-flex; align-items: center;
+    font-size: 9.5px; font-weight: 800; line-height: 1.3; letter-spacing: -0.01em;
+    color: #FFFFFF; background: linear-gradient(180deg, #4D413B 0%, #322924 100%);
+    padding: 1px 6px; border-radius: 999px;
+  }
+  .look-item-num::before { content: "#"; opacity: 0.7; margin-right: 1px; }
+  .look-item-name {
+    font-size: 12.5px; font-weight: 600; line-height: 1.35; letter-spacing: -0.01em;
+    color: var(--text-strong, #1E1A18);
+    display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+    word-break: keep-all;
+  }
+  .look-item-price { display: flex; align-items: baseline; gap: 5px; flex-wrap: wrap; }
+  .look-item-disc { font-size: 11px; font-weight: 800; color: var(--disc, #DF3B2F); letter-spacing: -0.01em; }
+  .look-item-won { font-size: 13px; font-weight: 800; color: var(--text-strong, #1E1A18); letter-spacing: -0.01em; }
+  .look-item-go {
+    flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 32px; padding: 0 10px; border-radius: 999px;
+    background: linear-gradient(180deg, #E24E82 0%, #C23668 100%);
+    color: #FFFFFF; font-size: 11px; font-weight: 800; letter-spacing: -0.01em; white-space: nowrap;
+    box-shadow: 0 3px 8px -2px rgba(194, 54, 104, 0.42);
+  }
+  .look-coupon {
+    display: flex; align-items: center; justify-content: center;
+    margin: 14px 14px 0; min-height: 44px; padding: 8px 14px;
+    border-radius: 999px; border: 1.5px solid #F7A8C4;
+    background: linear-gradient(180deg, #FFF0F6 0%, #FFD9E8 100%);
+    color: #A82C5E; font-size: 12.5px; font-weight: 800; letter-spacing: -0.02em;
+    line-height: 1.35; text-align: center; text-decoration: none; word-break: keep-all;
+    box-shadow: 0 4px 12px -3px rgba(232, 70, 122, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  }
+  .look-coupon:active { transform: scale(0.97); }
+  .look-note {
+    margin: 9px 16px 0; font-size: 10.5px; line-height: 1.45; color: #A08A93;
+    letter-spacing: -0.01em; text-align: center; word-break: keep-all;
+  }
+  body.look-open { overflow: hidden; }
+  @media (max-width: 359px) {
+    .look-hero { gap: 10px; padding: 10px 12px 0; }
+    .look-photo { flex-basis: 94px; width: 94px; height: 118px; }
+    .look-title { font-size: 16px; }
+    .look-item { gap: 8px; padding: 8px; }
+    .look-item-thumb { flex-basis: 54px; width: 54px; height: 54px; }
+    .look-item-go { padding: 0 8px; font-size: 10.5px; }
+    .look-items { padding: 0 10px; }
+    .look-coupon { margin-left: 10px; margin-right: 10px; font-size: 11.5px; }
+  }
 </style>
 </head>
 <body>
@@ -1141,6 +1293,28 @@
     </div>
   </div>
 
+  <!-- 에이블리 ZIP 룩 상세 팝업 (룩 카드 클릭 · #zip-L34 해시 딥링크) -->
+  <div class="look-modal" id="zipLookModal" role="dialog" aria-modal="true" aria-labelledby="lookTitle" hidden>
+    <div class="look-sheet" id="lookSheet" role="document">
+      <div class="look-top">
+        <span class="look-badge" id="lookBadge"></span>
+        <span class="look-tag" id="lookTag"></span>
+        <button class="look-close" id="lookClose" type="button" aria-label="팝업 닫기">✕</button>
+      </div>
+      <div class="look-hero">
+        <img class="look-photo" id="lookPhoto" alt="">
+        <div class="look-head">
+          <h3 class="look-title" id="lookTitle"></h3>
+          <p class="look-review" id="lookReview" hidden></p>
+        </div>
+      </div>
+      <p class="look-items-head">이 룩의 아이템 <b id="lookItemCount"></b> · 에이블리 공식 추적 링크</p>
+      <div class="look-items" id="lookItems"></div>
+      <a class="look-coupon" id="lookCoupon" href="https://applink.a-bly.com/21jnvo9" target="_blank" rel="noopener noreferrer">🎀 에이블리 5% 쿠폰 받기 (seoyeonlog)</a>
+      <p class="look-note">가격·할인율은 등록 시점 기준이며 에이블리에서 실시간으로 달라질 수 있어요.<br>이 페이지는 공유 리워드 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
+    </div>
+  </div>
+
 <script>
 let activeCat = "all";
 /* ── 계절 필터 자리 (미리 준비만 해 둠 · 지금은 꺼짐) ──────────────────
@@ -1557,6 +1731,210 @@ clearBtn.addEventListener("click", () => {
   document.addEventListener("keydown", e => {
     if (e.key === "Escape" && !lb.hidden) closeLb();
   });
+})();
+</script>
+<script>
+/* ── 에이블리 ZIP 룩 상세 팝업 ──
+   에이블리 ZIP 카드 본문(a.zip-info) · 보기 버튼(a.zip-go)을 누르면 외부로 나가지 않고
+   카탈로그 안에서 코디 사진 + 그 룩의 상품 2~4종(썸네일·상품명·가격·보러 가기 → = 공식 applink.a-bly.com 링크)을
+   라이트 모드 팝업으로 보여 줍니다. (L22 · L28-1~5 · L34~L38)
+   #zip-L34 같은 해시로 접속하면 페이지 로드 직후 해당 룩 팝업이 자동으로 열립니다.
+   지그재그 ZIP 카드는 이 팝업 대상이 아니므로 기존 공식 추적 링크(s.zigzag.kr)로 그대로 이동합니다. */
+(function ablyZipLookPopup() {
+  const modal = document.getElementById("zipLookModal");
+  const listEl = document.getElementById("zipList");
+  if (!modal || !listEl) return;
+
+  /* 룩 번호 → 그 룩을 이루는 개별 상품 번호(#grid 카드의 badge-num) */
+  const LOOK_ITEMS = {
+    "L22": [258, 259, 260, 261],
+    "L28-1": [277, 278, 279],
+    "L28-2": [280, 281, 282],
+    "L28-3": [283, 284, 285],
+    "L28-4": [286, 287, 288],
+    "L28-5": [289, 290],
+    "L34": [306, 307, 308],
+    "L35": [309, 310, 311],
+    "L36": [312, 313, 314],
+    "L37": [315, 316, 317],
+    "L38": [318, 319]
+  };
+
+  /* 개별 상품 카드(#grid)를 번호로 찾을 수 있게 색인 */
+  const productByNo = {};
+  document.querySelectorAll("#grid a.card").forEach(card => {
+    const numEl = card.querySelector(".badge-num");
+    const n = numEl ? numEl.textContent.replace(/[^0-9]/g, "") : "";
+    if (n) productByNo[n] = card;
+  });
+
+  const elBadge = document.getElementById("lookBadge");
+  const elTag = document.getElementById("lookTag");
+  const elPhoto = document.getElementById("lookPhoto");
+  const elTitle = document.getElementById("lookTitle");
+  const elReview = document.getElementById("lookReview");
+  const elItems = document.getElementById("lookItems");
+  const elCount = document.getElementById("lookItemCount");
+  const elClose = document.getElementById("lookClose");
+  let lastFocus = null;
+
+  function zipCardFor(look) {
+    return listEl.querySelector('.zip-card[data-look="' + look + '"]');
+  }
+
+  function buildItem(num) {
+    const src = productByNo[String(num)];
+    if (!src) return null;
+    const a = document.createElement("a");
+    a.className = "look-item";
+    a.href = src.getAttribute("href") || "#";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.dataset.num = String(num);
+    const srcName = src.querySelector(".name");
+    a.dataset.name = srcName ? srcName.textContent.trim() : "";
+
+    const img = src.querySelector(".thumb");
+    if (img) {
+      const im = document.createElement("img");
+      im.className = "look-item-thumb";
+      im.src = img.getAttribute("src") || "";
+      im.alt = img.getAttribute("alt") || "";
+      im.loading = "lazy";
+      a.appendChild(im);
+    }
+    const info = document.createElement("span");
+    info.className = "look-item-info";
+    const numChip = document.createElement("span");
+    numChip.className = "look-item-num";
+    numChip.textContent = String(num) + "번";
+    info.appendChild(numChip);
+    const nameEl = document.createElement("span");
+    nameEl.className = "look-item-name";
+    nameEl.textContent = a.dataset.name;
+    info.appendChild(nameEl);
+    const priceRow = document.createElement("span");
+    priceRow.className = "look-item-price";
+    const discEl = src.querySelector(".disc");
+    if (discEl && discEl.textContent.trim()) {
+      const d = document.createElement("span");
+      d.className = "look-item-disc";
+      d.textContent = discEl.textContent.trim();
+      priceRow.appendChild(d);
+    }
+    const priceEl = src.querySelector(".price");
+    if (priceEl && priceEl.textContent.trim()) {
+      const p = document.createElement("span");
+      p.className = "look-item-won";
+      p.textContent = priceEl.textContent.trim();
+      priceRow.appendChild(p);
+    }
+    info.appendChild(priceRow);
+    a.appendChild(info);
+    const go = document.createElement("span");
+    go.className = "look-item-go";
+    go.textContent = "보러 가기 →";
+    a.appendChild(go);
+    return a;
+  }
+
+  function openLook(look) {
+    look = String(look || "").toUpperCase();
+    const nums = LOOK_ITEMS[look];
+    const card = zipCardFor(look);
+    if (!nums || !card) return false;
+    const img = card.querySelector(".zip-thumb");
+    const nameEl = card.querySelector(".zip-name");
+    const tagEl = card.querySelector(".zip-tag");
+    const reviewEl = card.querySelector(".zip-info .review");
+
+    elBadge.textContent = look;
+    const tagText = tagEl ? tagEl.textContent.trim() : "";
+    elTag.textContent = tagText;
+    elTag.hidden = !tagText;
+    elPhoto.src = img ? (img.getAttribute("src") || img.currentSrc || "") : "";
+    elPhoto.alt = img ? (img.getAttribute("alt") || "") : "";
+    elTitle.textContent = nameEl ? nameEl.textContent.trim() : look;
+    const rv = reviewEl ? reviewEl.textContent.trim() : "";
+    elReview.textContent = rv;
+    elReview.hidden = !rv;
+
+    elItems.innerHTML = "";
+    let count = 0;
+    nums.forEach(n => {
+      const row = buildItem(n);
+      if (row) { elItems.appendChild(row); count++; }
+    });
+    elCount.textContent = count + "종";
+
+    lastFocus = document.activeElement;
+    modal.hidden = false;
+    document.body.classList.add("look-open");
+    /* 주소창 해시를 #zip-L34 로 맞춰 두어 링크 복사·공유로도 같은 팝업이 열리게 함 */
+    try { history.replaceState(null, "", "#zip-" + look); } catch (err) {}
+    elClose.focus({ preventScroll: true });
+    return true;
+  }
+
+  function closeLook(opts) {
+    if (modal.hidden) return;
+    modal.hidden = true;
+    document.body.classList.remove("look-open");
+    if (!opts || opts.clearHash !== false) {
+      try {
+        if (/^#zip-/i.test(location.hash)) history.replaceState(null, "", location.pathname + location.search);
+      } catch (err) {}
+    }
+    if (lastFocus && typeof lastFocus.focus === "function") lastFocus.focus({ preventScroll: true });
+  }
+
+  /* 1) 에이블리 ZIP 카드 본문·보기 버튼 클릭 → 팝업 (지그재그 카드는 기존 링크 이동 유지) */
+  listEl.addEventListener("click", e => {
+    const link = e.target.closest("a.zip-info, a.zip-go");
+    if (!link) return;
+    const card = link.closest(".zip-card");
+    if (!card) return;
+    const look = (card.dataset.look || "").toUpperCase();
+    if (!LOOK_ITEMS[look]) return;
+    e.preventDefault();
+    openLook(look);
+  });
+
+  /* 에이블리 ZIP 카드 링크에는 팝업이라는 힌트를 접근성 속성으로도 표시 */
+  listEl.querySelectorAll(".zip-card").forEach(card => {
+    if (!LOOK_ITEMS[(card.dataset.look || "").toUpperCase()]) return;
+    card.querySelectorAll("a.zip-info, a.zip-go").forEach(a => a.setAttribute("aria-haspopup", "dialog"));
+  });
+
+  /* 2) 팝업 안 클릭: 닫기 · 개별 상품(GA4 item_click 뒤 공식 링크 새 탭 이동) · 바깥 배경 닫기 */
+  modal.addEventListener("click", e => {
+    if (e.target.closest(".look-close")) { closeLook(); return; }
+    const row = e.target.closest("a.look-item");
+    if (row) {
+      try {
+        if (typeof gtag === "function") gtag("event", "item_click", { item_id: row.dataset.num || "", item_name: row.dataset.name || "" });
+      } catch (err) {}
+      return;
+    }
+    if (e.target.closest(".look-coupon")) return;
+    if (e.target === modal) closeLook();
+  });
+
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !modal.hidden) closeLook();
+  });
+
+  /* 3) #zip-L34 해시 딥링크: 첫 로드 · 해시 변경 때 해당 룩 팝업 자동 오픈 */
+  function openFromHash() {
+    const m = /^#zip-(L\d+(?:-\d+)?)$/i.exec(location.hash || "");
+    if (!m) return false;
+    return openLook(m[1].toUpperCase());
+  }
+  window.addEventListener("hashchange", () => {
+    if (location.hash) openFromHash();
+    else if (!modal.hidden) closeLook({ clearHash: false });
+  });
+  openFromHash();
 })();
 </script>
 <script>
