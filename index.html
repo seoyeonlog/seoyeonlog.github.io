@@ -693,13 +693,51 @@
   }
   .look-close:active { transform: scale(0.94); }
   .look-hero { display: flex; align-items: center; gap: 13px; padding: 12px 16px 0; }
-  .look-photo {
+  .look-photo-btn {
     flex: 0 0 112px; width: 112px; height: 140px;
+    padding: 0; margin: 0; border: 0; border-radius: 16px;
+    background: none; line-height: 0; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    transition: transform 0.15s ease;
+  }
+  .look-photo-btn:active { transform: scale(0.97); }
+  .look-photo {
+    display: block; width: 100%; height: 100%;
     border-radius: 16px; object-fit: cover;
     background: var(--surface-soft, #F5EFE8);
     border: 1px solid #F8E1E8;
     box-shadow: 0 6px 18px rgba(92, 78, 67, 0.14);
   }
+  /* 룩 사진 확대 뷰어 (팝업 위에 겹쳐 열리고, 닫아도 팝업은 그대로 유지) */
+  .look-zoom {
+    position: fixed; inset: 0; z-index: 1200;
+    display: flex; align-items: center; justify-content: center;
+    padding: calc(14px + env(safe-area-inset-top)) calc(10px + env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) calc(10px + env(safe-area-inset-left));
+    background: rgba(12, 8, 10, 0.92);
+    -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
+    overscroll-behavior: contain;
+    cursor: zoom-out;
+  }
+  .look-zoom[hidden] { display: none; }
+  .look-zoom-img {
+    display: block; width: auto; height: auto;
+    max-width: 100%; max-height: 100%;
+    object-fit: contain; border-radius: 14px;
+    background: #1F171B;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.5);
+    cursor: default;
+  }
+  .look-zoom-close {
+    position: fixed; z-index: 2;
+    top: calc(10px + env(safe-area-inset-top)); right: calc(10px + env(safe-area-inset-right));
+    width: 40px; height: 40px; border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.28); background: rgba(30, 22, 26, 0.72);
+    color: #FFFFFF; font-size: 16px; font-weight: 800; line-height: 1;
+    display: grid; place-items: center; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.4);
+  }
+  .look-zoom-close:active { transform: scale(0.94); }
   .look-head { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 7px; }
   .look-title {
     margin: 0;
@@ -784,7 +822,7 @@
   body.look-open { overflow: hidden; }
   @media (max-width: 359px) {
     .look-hero { gap: 10px; padding: 10px 12px 0; }
-    .look-photo { flex-basis: 94px; width: 94px; height: 118px; }
+    .look-photo-btn { flex-basis: 94px; width: 94px; height: 118px; }
     .look-title { font-size: 16px; }
     .look-item { gap: 8px; padding: 8px; }
     .look-item-thumb { flex-basis: 54px; width: 54px; height: 54px; }
@@ -1302,7 +1340,9 @@
         <button class="look-close" id="lookClose" type="button" aria-label="팝업 닫기">✕</button>
       </div>
       <div class="look-hero">
-        <img class="look-photo" id="lookPhoto" alt="">
+        <button class="look-photo-btn" id="lookPhotoBtn" type="button" aria-label="코디 사진 크게 보기">
+          <img class="look-photo" id="lookPhoto" alt="">
+        </button>
         <div class="look-head">
           <h3 class="look-title" id="lookTitle"></h3>
           <p class="look-review" id="lookReview" hidden></p>
@@ -1313,6 +1353,11 @@
       <a class="look-coupon" id="lookCoupon" href="https://applink.a-bly.com/21jnvo9" target="_blank" rel="noopener noreferrer">🎀 에이블리 5% 쿠폰 받기 (seoyeonlog)</a>
       <p class="look-note">가격·할인율은 등록 시점 기준이며 에이블리에서 실시간으로 달라질 수 있어요.<br>이 페이지는 공유 리워드 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.</p>
     </div>
+  </div>
+  <!-- 룩 사진 확대 뷰어 (팝업의 코디 사진 탭 → 전체 화면 크게 보기 · 닫아도 팝업 유지) -->
+  <div class="look-zoom" id="lookZoom" role="dialog" aria-modal="true" aria-label="코디 사진 크게 보기" hidden>
+    <button class="look-zoom-close" id="lookZoomClose" type="button" aria-label="확대 닫기">✕</button>
+    <img class="look-zoom-img" id="lookZoomImg" alt="">
   </div>
 
 <script>
@@ -1776,7 +1821,27 @@ clearBtn.addEventListener("click", () => {
   const elItems = document.getElementById("lookItems");
   const elCount = document.getElementById("lookItemCount");
   const elClose = document.getElementById("lookClose");
+  const elPhotoBtn = document.getElementById("lookPhotoBtn");
+  const zoom = document.getElementById("lookZoom");
+  const zoomImg = document.getElementById("lookZoomImg");
+  const zoomClose = document.getElementById("lookZoomClose");
   let lastFocus = null;
+  let lastZoomFocus = null;
+
+  /* 룩 사진 확대 뷰어: 팝업 위에 겹쳐 열고, 닫아도 팝업(#zipLookModal)은 그대로 유지 */
+  function openZoom() {
+    if (!zoom || !zoomImg || !elPhoto) return;
+    zoomImg.src = elPhoto.getAttribute("src") || elPhoto.currentSrc || "";
+    zoomImg.alt = elPhoto.getAttribute("alt") || "";
+    lastZoomFocus = document.activeElement;
+    zoom.hidden = false;
+    zoomClose.focus({ preventScroll: true });
+  }
+  function closeZoom() {
+    if (!zoom || zoom.hidden) return;
+    zoom.hidden = true;
+    if (lastZoomFocus && typeof lastZoomFocus.focus === "function") lastZoomFocus.focus({ preventScroll: true });
+  }
 
   function zipCardFor(look) {
     return listEl.querySelector('.zip-card[data-look="' + look + '"]');
@@ -1878,6 +1943,7 @@ clearBtn.addEventListener("click", () => {
 
   function closeLook(opts) {
     if (modal.hidden) return;
+    closeZoom();
     modal.hidden = true;
     document.body.classList.remove("look-open");
     if (!opts || opts.clearHash !== false) {
@@ -1908,6 +1974,7 @@ clearBtn.addEventListener("click", () => {
 
   /* 2) 팝업 안 클릭: 닫기 · 개별 상품(GA4 item_click 뒤 공식 링크 새 탭 이동) · 바깥 배경 닫기 */
   modal.addEventListener("click", e => {
+    if (e.target.closest("#lookPhotoBtn")) { openZoom(); return; }
     if (e.target.closest(".look-close")) { closeLook(); return; }
     const row = e.target.closest("a.look-item");
     if (row) {
@@ -1920,8 +1987,17 @@ clearBtn.addEventListener("click", () => {
     if (e.target === modal) closeLook();
   });
 
+  /* 확대 뷰어: ✕ · 배경 탭 · Esc → 확대만 닫고 룩 팝업은 그대로 */
+  if (zoom) {
+    zoom.addEventListener("click", e => {
+      if (e.target.closest("#lookZoomClose")) { closeZoom(); return; }
+      if (e.target === zoom) closeZoom();
+    });
+  }
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape" && !modal.hidden) closeLook();
+    if (e.key !== "Escape") return;
+    if (zoom && !zoom.hidden) { closeZoom(); return; }
+    if (!modal.hidden) closeLook();
   });
 
   /* 3) #zip-L34 해시 딥링크: 첫 로드 · 해시 변경 때 해당 룩 팝업 자동 오픈 */
